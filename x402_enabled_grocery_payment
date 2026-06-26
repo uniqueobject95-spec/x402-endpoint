@@ -1,0 +1,31 @@
+import express from "express";
+import { paymentMiddleware } from "x402-express";
+
+const app = express();
+
+app.use(express.json());
+
+app.post(
+  "/api/v1/ai/summarize",
+  paymentMiddleware({
+    price: "$0.01",
+    network: "base-sepolia",
+    payTo: "0x1234567890abcdef1234567890abcdef12345678",
+  }),
+  async (req, res) => {
+    const { text } = req.body;
+
+    // Dummy summary
+    const summary =
+      text.length > 120 ? text.slice(0, 120) + "..." : text;
+
+    res.json({
+      success: true,
+      summary,
+    });
+  }
+);
+
+app.listen(3000, () => {
+  console.log("Server running on port 3000");
+});
